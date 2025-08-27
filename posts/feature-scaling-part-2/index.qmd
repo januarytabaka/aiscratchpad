@@ -1,5 +1,5 @@
 ---
-title: "Feature Scaling Part 2: Standardization, Normalization & Robust Scaling — Explained with Python & R"
+title: "Feature Scaling Part 2: Standardization, Normalization & Robust Scaling"
 author: "January Tabaka"
 date: "2025-08-13"
 description: "A practical guide to the three most common feature scaling techniques in machine learning: standardization, normalization, and robust scaling. Includes code examples in Python and R, and an analysis of their sensitivity to outliers."
@@ -137,7 +137,7 @@ If you compare the results from Python and R, you'll notice they are slightly di
 - **Python's `scikit-learn` uses the Population Standard Deviation** (dividing by `n`), treating your dataset as a self-contained universe.
 - **R's `tidymodels` uses the Sample Standard Deviation** (dividing by `n-1`), which is standard practice in statistics for estimating a larger population's parameters.
 
-:::{.callout-tip #std-scaler-manual collapse="true"}
+:::{.callout-note collapse="true"}
 ### Under the Hood: The Manual Calculation
 #### Loop implementation
 
@@ -348,7 +348,7 @@ For these reasons, the vectorized approach is the preferred method for mathemati
 
 :::
 
-:::{.callout-note collapse="true"}
+:::{.callout-tip collapse="true"}
 ### Advanced Use Cases
 
 While `StandardScaler` is almost always used with its default settings, there are specific scenarios like working with sparse data from text analysis where more control is needed. These edge cases, including the `with_mean` and `with_std` **parameters**, will be covered in the last post in the series.
@@ -421,8 +421,7 @@ cat(paste("Learned Minimum: ", min_max$min, '\nLearned Maximum: ', min_max$max),
 
 :::
 
-:::{.callout-tip #minmax-scaler-manual collapse="true"}
-
+:::{.callout-note collapse="true"}
 ### Under the Hood: The Manual Calculation
 #### The (Vectorized) Implementation
 
@@ -469,7 +468,7 @@ cat("Minimum: ", min_val, "\nMaximum: ", max_val,
 
 :::
 
-:::{.callout-note collapse="true"}
+:::{.callout-tip collapse="true"}
 ### Choosing a Scaling Strategy: Standardization vs. Normalization
 
 The choice between standardization (Z-score scaling) and normalization (Min-Max scaling) is a critical decision in many data preprocessing workflows. While both are common, they operate on different principles and are suited for different tasks.
@@ -523,15 +522,15 @@ Instead, the idiomatic R approach is to use the flexibility of the `recipes` fra
 library(tidymodels)
 
 # Define the recipe with a custom mutation
-recipe_robust <- recipe(~ feature, data = data) %>%
+robust_recipe <- recipe(~ feature, data = data) %>%
   step_mutate(feature = (feature - median(feature)) / IQR(feature))
 
 # "Prep" the recipe
-prepared_recipe_robust <- prep(recipe_robust, training = data)
+prepared_robust_recipe <- prep(robust_recipe, training = data)
 
 # "Bake" the data
 # This step applies the formula.
-scaled_data <- bake(prepared_recipe_robust, new_data = data)
+scaled_data <- bake(prepared_robust_recipe, new_data = data)
 
 cat('Median: ', median(data$feature), "\nIQR: ", IQR(data$feature),
     "\nScaled Data: [", paste(scaled_data$feature, collapse = " "), "]")
@@ -546,8 +545,7 @@ cat('Median: ', median(data$feature), "\nIQR: ", IQR(data$feature),
 
 :::
 
-:::{.callout-tip #robust-scaler-manual collapse="true"}
-
+:::{.callout-note collapse="true"}
 ### Under the Hood: The Manual Calculation
 #### The (Vectorized) Implementation
 
@@ -660,7 +658,8 @@ plt.show()
 | **Normalization** (Min-Max Scaling) | Scales to a fixed range, e.g., [0, 1]. | `sklearn.preprocessing.MinMaxScaler`<br>`recipes::step_range` | **Neural Networks**, **Image Processing** (when a strict output range is required). | High |
 | **Robust Scaling** | Scales using the Median and IQR. | `sklearn.preprocessing.RobustScaler`<br>`recipes::step_mutate` | Data with significant **outliers**. | Low |
 
-## Scaling Technique Sensitivity to Outliers
+:::{.callout-caution collapse="true"}
+## Scaling Techniques Sensitivity to Outliers
 
 Now for the most important part. In this section, we'll demonstrate how the three scaling techniques react when an extreme value is present. This is where you'll really see the practical difference between them and understand the rationale for choosing one over the other.
 
@@ -870,6 +869,7 @@ cat("Scaled Original Data: [", paste(scaled_orig_data, collapse = " "),
 **Analysis**:
 
 Look at this! The scaled values are **identical** for the first four data points in both scenarios! Because the median (30.0) and the Interquartile Range (40.0 - 20.0 = 20) are the exact same for both datasets, the scaling for the non-outlier data points is completely unaffected. The outlier is transformed into a large number, but it **does not distort the scaling of the other values**. This preserves the relative spacing of the original, non-outlier data, making robust scaling the clear winner when outliers are present.
+:::
 
 ## Documentation Links
 

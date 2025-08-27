@@ -134,8 +134,7 @@ plt.show()
 
 Models that rely on calculating distances (like **K-Nearest Neighbors**) or use gradient descent for optimization (like **Linear Regression** and **Neural Networks**) are the most affected by the scale of their features.
 
-:::{.callout-tip collapse="true"}
-
+:::{.callout-note collapse="true"}
 ## Code for the Plots
 
 If you're curious how I generated the plots above, here is the Python code that loads the data and creates the visualizations.
