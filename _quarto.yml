@@ -52,4 +52,4 @@ engine: knitr
 knitr:
   opts_chunk: 
     engine.path:
-      python: /Users/january/Git/venv/bin/python
+      python: /usr/bin/python3
