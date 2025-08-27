@@ -14,7 +14,6 @@ lang: en
 toc: true
 toc-depth: 3
 code-copy: true
-draft: true
 ---
 
 In the [previous post](/posts/feature-scaling-part-2/) we covered standardization, normalization and robust scaling. In this post we will take a look at other scaling techniques.
