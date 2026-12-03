@@ -1,5 +1,16 @@
 /* css styles */
 
+.table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.inline-code-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 #nav-menu-en + .dropdown-menu {
   min-width: 60px !important;
   width: 60px !important;
