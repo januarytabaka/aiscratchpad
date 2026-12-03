@@ -342,7 +342,7 @@ This vectorized approach is superior in practice for two main reasons:
 - **Readability:** The code becomes more concise and looks almost identical to the mathematical formula $( \frac{x - \mu}{\sigma})$, making it easier for data scientists and mathematicians to read and verify. Compare the code to the formula:
 
     - **Python**: `(data - mu) / sigma`
-    - **R**: `(data$feature - mu) / sigma`
+    - **R**: `(data$feature - mu) / sigma`{.inline-code-wrap}
 
 For these reasons, the vectorized approach is the preferred method for mathematical operations over manual loops.
 
@@ -536,8 +536,8 @@ cat('Median: ', median(data$feature), "\nIQR: ", IQR(data$feature),
     "\nScaled Data: [", paste(scaled_data$feature, collapse = " "), "]")
 ```
 
-- **`step_mutate(feature = ...)`**: This is the core of the solution. `step_mutate()` is a function from the `recipes` package that allows you to create or overwrite a column using a custom calculation.
-- **`(feature - median(feature)) / IQR(feature)`**: This is the manual formula for robust scaling. It is telling the recipe: "For the `feature` column, replace its current values with the result of this calculation."
+- **`step_mutate(feature = ...)`{.inline-code-wrap}**: This is the core of the solution. `step_mutate()` is a function from the `recipes` package that allows you to create or overwrite a column using a custom calculation.
+- **`(feature - median(feature)) / IQR(feature)`{.inline-code-wrap}**: This is the manual formula for robust scaling. It is telling the recipe: "For the `feature` column, replace its current values with the result of this calculation."
   - `median(feature)`: Calculates the median of the `feature` column.
   - `IQR(feature)`: Calculates the Interquartile Range (IQR) of the `feature` column.
 
@@ -652,11 +652,15 @@ plt.show()
 
 ## Summary
 
+::: {.table-scroll role="region" aria-label="Scaling techniques comparison" tabindex="0"}
+
 | Technique | Principle | Key Implementations | Primary Use Case | Sensitivity to Outliers |
 | :--- | :--- | :--- | :--- | :--- |
 | **Standardization** (Z-score) | Sets mean=0, std=1. | `sklearn.preprocessing.StandardScaler`<br>`recipes::step_normalize`<br>`base::scale` | General purpose, default choice. Best for Gaussian-like data. | Moderate |
 | **Normalization** (Min-Max Scaling) | Scales to a fixed range, e.g., [0, 1]. | `sklearn.preprocessing.MinMaxScaler`<br>`recipes::step_range` | **Neural Networks**, **Image Processing** (when a strict output range is required). | High |
 | **Robust Scaling** | Scales using the Median and IQR. | `sklearn.preprocessing.RobustScaler`<br>`recipes::step_mutate` | Data with significant **outliers**. | Low |
+
+:::
 
 :::{.callout-caution collapse="true"}
 ## Scaling Techniques Sensitivity to Outliers
