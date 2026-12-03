@@ -8,7 +8,8 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    # Keep the runner and Posit binary distribution aligned.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
@@ -25,7 +26,14 @@ jobs:
         uses: r-lib/actions/setup-r@v2
 
       - name: Install R Dependencies
-        run: Rscript -e "install.packages(c('knitr','rmarkdown', 'tidymodels', 'bestNormalize', 'text2vec', 'Matrix', 'reticulate'), repos='https://packagemanager.posit.co/cran/__linux__/jammy/latest')"
+        run: Rscript -e "install.packages(c('knitr','rmarkdown', 'tidymodels', 'bestNormalize', 'text2vec', 'Matrix', 'reticulate'), repos='https://packagemanager.posit.co/cran/__linux__/noble/latest')"
+
+      - name: Verify R Dependencies
+        shell: Rscript {0}
+        run: |
+          packages <- c('knitr', 'rmarkdown', 'tidymodels', 'bestNormalize', 'text2vec', 'Matrix', 'reticulate')
+          invisible(lapply(packages, loadNamespace))
+          stopifnot(identical(text2vec::space_tokenizer('dependency smoke test')[[1]], c('dependency', 'smoke', 'test')))
 
       - name: Set up Python
         uses: actions/setup-python@v5
